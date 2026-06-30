@@ -1,0 +1,26 @@
+<% content_for :title, "Collection #{@collection_id}" %>
+
+<h1>Collection: <code><%= @collection_id %></code></h1>
+
+<% if @photo_urls.any? %>
+  <div class="gallery-meta">
+    Showing <%= @photo_urls.size %> photo<%= @photo_urls.size == 1 ? "" : "s" %>.
+  </div>
+
+  <div class="gallery">
+    <% @photo_urls.each do |url| %>
+      <%= link_to url, target: "_blank", rel: "noopener noreferrer" do %>
+        <%= image_tag url, loading: "lazy", alt: "Photo from Pexels collection #{@collection_id}" %>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="gallery-empty">
+    <p>This collection is empty or returned no photos.</p>
+    <p><%= link_to "Try another collection", root_path %></p>
+  </div>
+<% end %>
+
+<p style="margin-top:2rem;">
+  <%= link_to "← Back to the form", root_path %>
+</p>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Pexels Photo Gallery</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <%= link_to "📸 Pexels Photo Gallery", root_path, class: "app-title" %>
+      </div>
+    </header>
+
+    <main class="container">
+      <% flash.each do |key, message| %>
+        <div class="flash <%= key %>"><%= message %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        Built with Rails 7 + HTTParty. Photos &copy; their respective Pexels photographers.
+      </div>
+    </footer>
+  </body>
+</html>

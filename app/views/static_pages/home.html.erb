@@ -1,0 +1,26 @@
+<% content_for :title, "Pexels Photo Gallery" %>
+
+<h1>Browse a Pexels collection</h1>
+<p class="lede">
+  Paste the short ID at the end of any Pexels collection URL (for example
+  <code>adkmjqz</code> from
+  <code>https://www.pexels.com/collections/some-name-adkmjqz/</code>) and we'll
+  show you the photos in that collection.
+</p>
+
+<%= form_with url: collections_path, method: :post, local: true, class: "collection-form" do |f| %>
+  <%= f.label :collection_id, "Collection ID", style: "position:absolute;left:-9999px;" %>
+  <%= f.text_field :collection_id,
+        value: @collection_id,
+        placeholder: "e.g. adkmjqz",
+        required: true,
+        autocomplete: "off" %>
+  <%= f.submit "Show photos", class: "btn" %>
+<% end %>
+
+<%# Show a friendly empty state if we couldn't load photos but #show re-rendered home %>
+<% if defined?(@photos) && @photos.nil? %>
+  <div class="gallery-empty">
+    <p>Enter a collection ID above and hit <strong>Show photos</strong>.</p>
+  </div>
+<% end %>
